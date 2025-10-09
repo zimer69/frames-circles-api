@@ -9,6 +9,7 @@
 
 # Ignore all environment files.
 /.env*
+!/.env.example
 
 # Ignore all logfiles and tempfiles.
 /log/*
@@ -30,3 +31,30 @@
 
 # Ignore master key for decrypting credentials and more.
 /config/master.key
+
+# SQLite databases
+/db/*.sqlite3
+/db/*.sqlite3-*
+
+# RSpec / Testing
+/coverage/
+/spec/tmp
+*.rbc
+.rspec_status
+
+# Docker
+docker-compose.override.yml
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Rubocop cache
+.rubocop-https*
+
+# Vendor bundle
+/vendor/bundle
