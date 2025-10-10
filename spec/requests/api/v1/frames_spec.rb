@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require 'rails_helper'
 
 RSpec.describe 'Api::V1::Frames', type: :request do
@@ -15,9 +17,9 @@ RSpec.describe 'Api::V1::Frames', type: :request do
       end
 
       it 'creates a new frame' do
-        expect {
+        expect do
           post '/api/v1/frames', params: valid_params
-        }.to change(Frame, :count).by(1)
+        end.to change(Frame, :count).by(1)
 
         expect(response).to have_http_status(:created)
       end
@@ -40,10 +42,10 @@ RSpec.describe 'Api::V1::Frames', type: :request do
       end
 
       it 'creates frame with circles' do
-        expect {
+        expect do
           post '/api/v1/frames', params: params_with_circles
-        }.to change(Frame, :count).by(1)
-         .and change(Circle, :count).by(2)
+        end.to change(Frame, :count).by(1)
+                                    .and change(Circle, :count).by(2)
 
         expect(response).to have_http_status(:created)
       end
@@ -57,7 +59,7 @@ RSpec.describe 'Api::V1::Frames', type: :request do
       get "/api/v1/frames/#{frame.id}"
 
       expect(response).to have_http_status(:ok)
-      json = JSON.parse(response.body)
+      json = response.parsed_body
       expect(json['total_circles']).to eq(0)
     end
   end

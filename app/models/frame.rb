@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class Frame < ApplicationRecord
   has_many :circles, dependent: :restrict_with_error
 
@@ -29,10 +31,10 @@ class Frame < ApplicationRecord
     return false if other_frame.id == id
 
     horizontal_overlap = left_boundary <= other_frame.right_boundary &&
-                        right_boundary >= other_frame.left_boundary
+                         right_boundary >= other_frame.left_boundary
 
     vertical_overlap = bottom_boundary <= other_frame.top_boundary &&
-                      top_boundary >= other_frame.bottom_boundary
+                       top_boundary >= other_frame.bottom_boundary
 
     horizontal_overlap && vertical_overlap
   end
@@ -41,9 +43,9 @@ class Frame < ApplicationRecord
     radius = circle.radius
 
     (circle.center_x - radius) >= left_boundary &&
-    (circle.center_x + radius) <= right_boundary &&
-    (circle.center_y - radius) >= bottom_boundary &&
-    (circle.center_y + radius) <= top_boundary
+      (circle.center_x + radius) <= right_boundary &&
+      (circle.center_y - radius) >= bottom_boundary &&
+      (circle.center_y + radius) <= top_boundary
   end
 
   private

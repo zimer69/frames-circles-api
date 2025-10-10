@@ -1,8 +1,10 @@
+# frozen_string_literal: true
+
 class SpatialCalculator
   def self.distance_between_points(x1, y1, x2, y2)
     dx = x2 - x1
     dy = y2 - y1
-    Math.sqrt(dx * dx + dy * dy)
+    Math.sqrt((dx * dx) + (dy * dy))
   end
 
   def self.circle_within_radius?(circle, center_x, center_y, search_radius)

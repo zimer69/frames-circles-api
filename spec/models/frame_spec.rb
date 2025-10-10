@@ -1,17 +1,19 @@
+# frozen_string_literal: true
+
 require 'rails_helper'
 
 RSpec.describe Frame, type: :model do
   describe 'associations' do
-    it { should have_many(:circles).dependent(:restrict_with_error) }
+    it { is_expected.to have_many(:circles).dependent(:restrict_with_error) }
   end
 
   describe 'validations' do
-    it { should validate_presence_of(:center_x) }
-    it { should validate_presence_of(:center_y) }
-    it { should validate_presence_of(:width) }
-    it { should validate_presence_of(:height) }
-    it { should validate_numericality_of(:width).is_greater_than(0) }
-    it { should validate_numericality_of(:height).is_greater_than(0) }
+    it { is_expected.to validate_presence_of(:center_x) }
+    it { is_expected.to validate_presence_of(:center_y) }
+    it { is_expected.to validate_presence_of(:width) }
+    it { is_expected.to validate_presence_of(:height) }
+    it { is_expected.to validate_numericality_of(:width).is_greater_than(0) }
+    it { is_expected.to validate_numericality_of(:height).is_greater_than(0) }
   end
 
   describe 'boundary calculations' do
@@ -42,9 +44,9 @@ RSpec.describe Frame, type: :model do
       frame.right_boundary
       frame.top_boundary
       frame.bottom_boundary
-      
+
       frame.clear_boundary_cache
-      
+
       expect(frame.instance_variable_get(:@left_boundary)).to be_nil
       expect(frame.instance_variable_get(:@right_boundary)).to be_nil
       expect(frame.instance_variable_get(:@top_boundary)).to be_nil

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class FrameCreator
   def initialize(frame_params, circles_params = [])
     @frame_params = frame_params

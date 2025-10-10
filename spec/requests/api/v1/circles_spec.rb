@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require 'rails_helper'
 
 RSpec.describe 'Api::V1::Circles', type: :request do
@@ -15,9 +17,9 @@ RSpec.describe 'Api::V1::Circles', type: :request do
     end
 
     it 'creates a new circle' do
-      expect {
+      expect do
         post "/api/v1/frames/#{frame.id}/circles", params: valid_params
-      }.to change(Circle, :count).by(1)
+      end.to change(Circle, :count).by(1)
 
       expect(response).to have_http_status(:created)
     end
@@ -53,9 +55,9 @@ RSpec.describe 'Api::V1::Circles', type: :request do
     let!(:circle) { create(:circle, frame: frame) }
 
     it 'deletes the circle' do
-      expect {
+      expect do
         delete "/api/v1/circles/#{circle.id}"
-      }.to change(Circle, :count).by(-1)
+      end.to change(Circle, :count).by(-1)
 
       expect(response).to have_http_status(:no_content)
     end

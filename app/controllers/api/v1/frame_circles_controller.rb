@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module Api
   module V1
     class FrameCirclesController < ApplicationController
@@ -17,7 +19,7 @@ module Api
       private
 
       def circle_params
-        params.require(:circle).permit(:center_x, :center_y, :diameter)
+        params.expect(circle: %i[center_x center_y diameter])
       end
     end
   end

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class FrameMetricsQuery
   def initialize(frame)
     @frame = frame
@@ -23,30 +25,35 @@ class FrameMetricsQuery
 
   def find_highest_circle(circles)
     return nil if circles.empty?
+
     circle = circles.max_by(&:center_y)
     circle_position(circle)
   end
 
   def find_lowest_circle(circles)
     return nil if circles.empty?
+
     circle = circles.min_by(&:center_y)
     circle_position(circle)
   end
 
   def find_leftmost_circle(circles)
     return nil if circles.empty?
+
     circle = circles.min_by(&:center_x)
     circle_position(circle)
   end
 
   def find_rightmost_circle(circles)
     return nil if circles.empty?
+
     circle = circles.max_by(&:center_x)
     circle_position(circle)
   end
 
   def circle_position(circle)
     return nil unless circle
+
     { x: circle.center_x, y: circle.center_y }
   end
 end

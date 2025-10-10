@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module Api
   module V1
     class CirclesController < ApplicationController
@@ -37,18 +39,18 @@ module Api
       private
 
       def circle_params
-        params.require(:circle).permit(:center_x, :center_y, :diameter)
+        params.expect(circle: %i[center_x center_y diameter])
       end
 
       def validate_query_params!
-        required = [:center_x, :center_y, :radius]
+        required = %i[center_x center_y radius]
         missing = required.select { |param| params[param].blank? }
 
-        if missing.any?
-          render json: {
-            error: "Missing required parameters: #{missing.join(', ')}"
-          }, status: :bad_request
-        end
+        return unless missing.any?
+
+        render json: {
+          error: "Missing required parameters: #{missing.join(', ')}"
+        }, status: :bad_request
       end
     end
   end

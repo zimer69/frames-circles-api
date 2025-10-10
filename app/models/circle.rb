@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class Circle < ApplicationRecord
   belongs_to :frame
 
@@ -17,7 +19,7 @@ class Circle < ApplicationRecord
   def distance_to(other_circle)
     dx = center_x - other_circle.center_x
     dy = center_y - other_circle.center_y
-    Math.sqrt(dx * dx + dy * dy)
+    Math.sqrt((dx * dx) + (dy * dy))
   end
 
   def touches_or_overlaps?(other_circle)
@@ -34,9 +36,9 @@ class Circle < ApplicationRecord
   def must_be_completely_inside_frame
     return unless frame
 
-    unless frame.contains_circle_completely?(self)
-      errors.add(:base, 'Circle must be completely inside frame boundaries')
-    end
+    return if frame.contains_circle_completely?(self)
+
+    errors.add(:base, 'Circle must be completely inside frame boundaries')
   end
 
   def cannot_touch_other_circles_in_frame

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require 'rails_helper'
 
 RSpec.describe FrameCreator do
@@ -92,11 +94,11 @@ RSpec.describe FrameCreator do
       end
 
       it 'rolls back transaction and returns errors' do
-        expect {
+        expect do
           result = described_class.new(frame_params, circles_params).call
           expect(result.success?).to be false
           expect(result.errors).not_to be_empty
-        }.not_to change(Frame, :count)
+        end.not_to change(Frame, :count)
       end
     end
 
