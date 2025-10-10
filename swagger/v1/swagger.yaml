@@ -1,0 +1,371 @@
+---
+openapi: 3.0.1
+info:
+  title: Frames and Circles API
+  version: v1
+  description: RESTful API for managing frames and circles with geometric validation.
+    All measurements are in centimeters with decimal precision.
+paths:
+  "/api/v1/frames/{frame_id}/circles":
+    parameters:
+    - name: frame_id
+      in: path
+      description: Frame ID
+      required: true
+      schema:
+        type: integer
+    post:
+      summary: Create circle
+      tags:
+      - Circles
+      parameters: []
+      responses:
+        '201':
+          description: circle created
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                circle:
+                  type: object
+                  properties:
+                    center_x:
+                      type: number
+                      example: 100.0
+                    center_y:
+                      type: number
+                      example: 100.0
+                    diameter:
+                      type: number
+                      example: 20.0
+                  required:
+                  - center_x
+                  - center_y
+                  - diameter
+              required:
+              - circle
+  "/api/v1/circles":
+    get:
+      summary: List circles within radius
+      tags:
+      - Circles
+      parameters:
+      - name: center_x
+        in: query
+        required: true
+        schema:
+          type: number
+      - name: center_y
+        in: query
+        required: true
+        schema:
+          type: number
+      - name: radius
+        in: query
+        required: true
+        schema:
+          type: number
+      - name: frame_id
+        in: query
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: successful
+  "/api/v1/circles/{id}":
+    parameters:
+    - name: id
+      in: path
+      description: Circle ID
+      required: true
+      schema:
+        type: integer
+    put:
+      summary: Update circle
+      tags:
+      - Circles
+      parameters: []
+      responses:
+        '200':
+          description: circle updated
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                circle:
+                  type: object
+                  properties:
+                    center_x:
+                      type: number
+                    center_y:
+                      type: number
+                    diameter:
+                      type: number
+    delete:
+      summary: Delete circle
+      tags:
+      - Circles
+      responses:
+        '204':
+          description: circle deleted
+  "/api/v1/frames":
+    post:
+      summary: Create frame
+      tags:
+      - Frames
+      parameters: []
+      responses:
+        '201':
+          description: frame created
+        '422':
+          description: invalid request
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                frame:
+                  type: object
+                  properties:
+                    center_x:
+                      type: number
+                      example: 100.0
+                    center_y:
+                      type: number
+                      example: 100.0
+                    width:
+                      type: number
+                      example: 200.0
+                    height:
+                      type: number
+                      example: 200.0
+                  required:
+                  - center_x
+                  - center_y
+                  - width
+                  - height
+                circles:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      center_x:
+                        type: number
+                      center_y:
+                        type: number
+                      diameter:
+                        type: number
+              required:
+              - frame
+  "/api/v1/frames/{id}":
+    parameters:
+    - name: id
+      in: path
+      description: Frame ID
+      required: true
+      schema:
+        type: integer
+    get:
+      summary: Show frame metrics
+      tags:
+      - Frames
+      responses:
+        '200':
+          description: successful
+        '404':
+          description: frame not found
+    delete:
+      summary: Delete frame
+      tags:
+      - Frames
+      responses:
+        '204':
+          description: frame deleted
+servers:
+- url: http://localhost:3000
+  description: Development server
+- url: http://{defaultHost}
+  variables:
+    defaultHost:
+      default: api.example.com
+  description: Production server
+components:
+  schemas:
+    frame:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        center_x:
+          type: number
+          format: float
+          example: 100.0
+          description: X coordinate of frame center (cm)
+        center_y:
+          type: number
+          format: float
+          example: 100.0
+          description: Y coordinate of frame center (cm)
+        width:
+          type: number
+          format: float
+          example: 200.0
+          description: Frame width (cm)
+        height:
+          type: number
+          format: float
+          example: 200.0
+          description: Frame height (cm)
+        circles_count:
+          type: integer
+          example: 3
+          description: Number of circles in this frame
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+      required:
+      - id
+      - center_x
+      - center_y
+      - width
+      - height
+    circle:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        frame_id:
+          type: integer
+          example: 1
+          description: ID of the parent frame
+        center_x:
+          type: number
+          format: float
+          example: 110.0
+          description: X coordinate of circle center (cm)
+        center_y:
+          type: number
+          format: float
+          example: 110.0
+          description: Y coordinate of circle center (cm)
+        diameter:
+          type: number
+          format: float
+          example: 20.0
+          description: Circle diameter (cm)
+        radius:
+          type: number
+          format: float
+          example: 10.0
+          description: Circle radius (cm)
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+      required:
+      - id
+      - frame_id
+      - center_x
+      - center_y
+      - diameter
+    frame_metrics:
+      type: object
+      properties:
+        center_x:
+          type: number
+          format: float
+          example: 100.0
+        center_y:
+          type: number
+          format: float
+          example: 100.0
+        width:
+          type: number
+          format: float
+          example: 200.0
+        height:
+          type: number
+          format: float
+          example: 200.0
+        total_circles:
+          type: integer
+          example: 4
+          description: Total number of circles in frame
+        highest_circle:
+          type: object
+          nullable: true
+          properties:
+            x:
+              type: number
+              format: float
+            "y":
+              type: number
+              format: float
+          description: Position of circle with highest Y coordinate
+        lowest_circle:
+          type: object
+          nullable: true
+          properties:
+            x:
+              type: number
+              format: float
+            "y":
+              type: number
+              format: float
+          description: Position of circle with lowest Y coordinate
+        leftmost_circle:
+          type: object
+          nullable: true
+          properties:
+            x:
+              type: number
+              format: float
+            "y":
+              type: number
+              format: float
+          description: Position of circle with lowest X coordinate
+        rightmost_circle:
+          type: object
+          nullable: true
+          properties:
+            x:
+              type: number
+              format: float
+            "y":
+              type: number
+              format: float
+          description: Position of circle with highest X coordinate
+    error:
+      type: object
+      properties:
+        errors:
+          type: array
+          items:
+            type: string
+          example:
+          - Frame overlaps or touches existing frame
+    not_found_error:
+      type: object
+      properties:
+        error:
+          type: string
+          example: Couldn't find Frame with 'id'=999
+    bad_request_error:
+      type: object
+      properties:
+        error:
+          type: string
+          example: 'Missing required parameters: center_x, center_y'
