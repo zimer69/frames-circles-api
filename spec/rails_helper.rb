@@ -1,14 +1,20 @@
+# frozen_string_literal: true
+
 require 'spec_helper'
 ENV['RAILS_ENV'] ||= 'test'
 require_relative '../config/environment'
-abort("The Rails environment is running in production mode!") if Rails.env.production?
+abort('The Rails environment is running in production mode!') if Rails.env.production?
 require 'rspec/rails'
-require 'simplecov'
 
-SimpleCov.start 'rails' do
-  add_filter '/spec/'
-  add_filter '/config/'
-  minimum_coverage 85
+# Only load SimpleCov for actual test runs, not swagger generation
+unless ENV['SWAGGER_DRY_RUN'] || ARGV.any? { |arg| arg.include?('SwaggerFormatter') }
+  require 'simplecov'
+
+  SimpleCov.start 'rails' do
+    add_filter '/spec/'
+    add_filter '/config/'
+    minimum_coverage 85
+  end
 end
 
 begin
@@ -22,7 +28,7 @@ RSpec.configure do |config|
   config.use_transactional_fixtures = true
   config.infer_spec_type_from_file_location!
   config.filter_rails_from_backtrace!
-  
+
   # Include FactoryBot methods
   config.include FactoryBot::Syntax::Methods
 
@@ -32,7 +38,7 @@ RSpec.configure do |config|
     DatabaseCleaner.clean_with(:truncation)
   end
 
-  config.around(:each) do |example|
+  config.around do |example|
     DatabaseCleaner.cleaning do
       example.run
     end
@@ -40,9 +46,15 @@ RSpec.configure do |config|
 end
 
 # Shoulda Matchers configuration
-Shoulda::Matchers.configure do |config|
-  config.integrate do |with|
-    with.test_framework :rspec
-    with.library :rails
+begin
+  require 'shoulda/matchers'
+
+  Shoulda::Matchers.configure do |config|
+    config.integrate do |with|
+      with.test_framework :rspec
+      with.library :rails
+    end
   end
+rescue LoadError
+  # Shoulda matchers not loaded
 end
