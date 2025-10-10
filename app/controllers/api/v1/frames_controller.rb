@@ -1,6 +1,15 @@
+# frozen_string_literal: true
+
 module Api
   module V1
     class FramesController < ApplicationController
+      def show
+        frame = Frame.find(params[:id])
+        metrics = FrameMetricsQuery.new(frame).call
+
+        render json: metrics, status: :ok
+      end
+
       def create
         result = FrameCreator.new(frame_params, circles_params).call
 
@@ -11,13 +20,6 @@ module Api
           render json: { errors: result.errors },
                  status: :unprocessable_entity
         end
-      end
-
-      def show
-        frame = Frame.find(params[:id])
-        metrics = FrameMetricsQuery.new(frame).call
-
-        render json: metrics, status: :ok
       end
 
       def destroy
@@ -36,11 +38,11 @@ module Api
       private
 
       def frame_params
-        params.require(:frame).permit(:center_x, :center_y, :width, :height)
+        params.expect(frame: %i[center_x center_y width height])
       end
 
       def circles_params
-        return [] unless params[:circles].present?
+        return [] if params[:circles].blank?
 
         params[:circles].map do |circle_param|
           circle_param.permit(:center_x, :center_y, :diameter).to_h

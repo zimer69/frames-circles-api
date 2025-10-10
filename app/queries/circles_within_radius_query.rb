@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class CirclesWithinRadiusQuery
   def initialize(center_x:, center_y:, radius:, frame_id: nil)
     @center_x = BigDecimal(center_x.to_s)

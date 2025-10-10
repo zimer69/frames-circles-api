@@ -1,15 +1,17 @@
+# frozen_string_literal: true
+
 require 'rails_helper'
 
 RSpec.describe Circle, type: :model do
   describe 'associations' do
-    it { should belong_to(:frame) }
+    it { is_expected.to belong_to(:frame) }
   end
 
   describe 'validations' do
-    it { should validate_presence_of(:center_x) }
-    it { should validate_presence_of(:center_y) }
-    it { should validate_presence_of(:diameter) }
-    it { should validate_numericality_of(:diameter).is_greater_than(0) }
+    it { is_expected.to validate_presence_of(:center_x) }
+    it { is_expected.to validate_presence_of(:center_y) }
+    it { is_expected.to validate_presence_of(:diameter) }
+    it { is_expected.to validate_numericality_of(:diameter).is_greater_than(0) }
   end
 
   describe '#radius' do
@@ -25,7 +27,7 @@ RSpec.describe Circle, type: :model do
     it 'clears memoized radius' do
       circle.radius
       circle.clear_radius_cache
-      
+
       expect(circle.instance_variable_get(:@radius)).to be_nil
     end
   end
