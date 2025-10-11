@@ -36,12 +36,13 @@ services:
 
   test:
     build: .
-    command: bundle exec rspec
+    command: bash -c "bundle exec rails db:create db:test:prepare && bundle exec rspec"
     volumes:
       - .:/app
       - bundle_cache:/usr/local/bundle
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     environment:
       DATABASE_HOST: db
       DATABASE_USER: postgres

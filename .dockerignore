@@ -9,7 +9,6 @@ coverage/
 .idea/
 *.swp
 .DS_Store
-spec/
 .rspec
 .rubocop.yml
 .github/
