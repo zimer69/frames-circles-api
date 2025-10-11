@@ -12,6 +12,13 @@ RSpec.describe Circle, type: :model do
     it { is_expected.to validate_presence_of(:center_y) }
     it { is_expected.to validate_presence_of(:diameter) }
     it { is_expected.to validate_numericality_of(:diameter).is_greater_than(0) }
+
+    it 'is invalid when numeric fields contain non-numeric values' do
+      circle = build(:circle, center_x: 'abc', center_y: 'xyz', diameter: 'test')
+      expect(circle).not_to be_valid
+      expect(circle.errors[:center_x]).to include('is not a number')
+      expect(circle.errors[:diameter]).to include('is not a number')
+    end
   end
 
   describe '#radius' do

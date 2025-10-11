@@ -63,3 +63,9 @@ RSpec/LetSetup:
 
 RSpec/IndexedLet:
   Enabled: false
+  
+Style/ClassAndModuleChildren:
+  EnforcedStyle: compact
+  AutoCorrect: true
+  Exclude:
+    - 'config/application.rb'

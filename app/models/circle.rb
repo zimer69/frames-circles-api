@@ -3,7 +3,7 @@
 class Circle < ApplicationRecord
   belongs_to :frame
 
-  validates :center_x, :center_y, :diameter, presence: true
+  validates :center_x, :center_y, :diameter, presence: true, numericality: true
   validates :diameter, numericality: { greater_than: 0 }
   validate :must_be_completely_inside_frame
   validate :cannot_touch_other_circles_in_frame
@@ -34,7 +34,8 @@ class Circle < ApplicationRecord
   private
 
   def must_be_completely_inside_frame
-    return unless frame
+    return if frame.blank?
+    return if center_x.nil? || center_y.nil? || diameter.nil?
 
     return if frame.contains_circle_completely?(self)
 

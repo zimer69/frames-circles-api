@@ -14,6 +14,13 @@ RSpec.describe Frame, type: :model do
     it { is_expected.to validate_presence_of(:height) }
     it { is_expected.to validate_numericality_of(:width).is_greater_than(0) }
     it { is_expected.to validate_numericality_of(:height).is_greater_than(0) }
+
+    it 'is invalid when numeric fields contain non-numeric values' do
+      frame = build(:frame, center_x: 'casa', center_y: '6000', width: 'abc', height: '3000.0')
+      expect(frame).not_to be_valid
+      expect(frame.errors[:center_x]).to include('is not a number')
+      expect(frame.errors[:width]).to include('is not a number')
+    end
   end
 
   describe 'boundary calculations' do
