@@ -15,13 +15,30 @@ paths:
       schema:
         type: integer
     post:
-      summary: Create circle
+      summary: Create a circle in a frame
       tags:
       - Circles
+      description: Returns validation errors when circle violates business rules
       parameters: []
       responses:
         '201':
-          description: circle created
+          description: circle created successfully
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/circle"
+        '422':
+          description: validation error
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/error"
+        '404':
+          description: frame not found
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/not_found_error"
       requestBody:
         content:
           application/json:
@@ -34,12 +51,15 @@ paths:
                     center_x:
                       type: number
                       example: 100.0
+                      description: X coordinate of circle center (cm)
                     center_y:
                       type: number
                       example: 100.0
+                      description: Y coordinate of circle center (cm)
                     diameter:
                       type: number
                       example: 20.0
+                      description: Circle diameter (cm)
                   required:
                   - center_x
                   - center_y
@@ -48,33 +68,45 @@ paths:
               - circle
   "/api/v1/circles":
     get:
-      summary: List circles within radius
+      summary: Search circles within radius
       tags:
       - Circles
+      description: Find all circles completely contained within a circular search
+        area
       parameters:
       - name: center_x
         in: query
         required: true
+        description: X coordinate of search area center
         schema:
           type: number
       - name: center_y
         in: query
         required: true
+        description: Y coordinate of search area center
         schema:
           type: number
       - name: radius
         in: query
         required: true
+        description: Search radius
         schema:
           type: number
       - name: frame_id
         in: query
         required: false
+        description: Optional frame ID to filter results
         schema:
           type: integer
       responses:
         '200':
-          description: successful
+          description: circles found successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  "$ref": "#/components/schemas/circle"
   "/api/v1/circles/{id}":
     parameters:
     - name: id
@@ -84,13 +116,30 @@ paths:
       schema:
         type: integer
     put:
-      summary: Update circle
+      summary: Update circle position
       tags:
       - Circles
+      description: Returns validation errors when new position violates business rules
       parameters: []
       responses:
         '200':
-          description: circle updated
+          description: circle updated successfully
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/circle"
+        '422':
+          description: validation error
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/error"
+        '404':
+          description: circle not found
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/not_found_error"
       requestBody:
         content:
           application/json:
@@ -102,28 +151,43 @@ paths:
                   properties:
                     center_x:
                       type: number
+                      description: New X coordinate
                     center_y:
                       type: number
-                    diameter:
-                      type: number
+                      description: New Y coordinate
+              required:
+              - circle
     delete:
-      summary: Delete circle
+      summary: Delete a circle
       tags:
       - Circles
+      description: Permanently deletes a circle
       responses:
         '204':
-          description: circle deleted
+          description: circle deleted successfully
+        '404':
+          description: circle not found
   "/api/v1/frames":
     post:
-      summary: Create frame
+      summary: Create a new frame
       tags:
       - Frames
+      description: Returns validation errors for invalid parameters or business rule
+        violations
       parameters: []
       responses:
         '201':
-          description: frame created
+          description: frame created with circles
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/frame"
         '422':
-          description: invalid request
+          description: validation error
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/error"
       requestBody:
         content:
           application/json:
@@ -136,15 +200,19 @@ paths:
                     center_x:
                       type: number
                       example: 100.0
+                      description: X coordinate of frame center (cm)
                     center_y:
                       type: number
                       example: 100.0
+                      description: Y coordinate of frame center (cm)
                     width:
                       type: number
                       example: 200.0
+                      description: Frame width (cm)
                     height:
                       type: number
                       example: 200.0
+                      description: Frame height (cm)
                   required:
                   - center_x
                   - center_y
@@ -157,10 +225,18 @@ paths:
                     properties:
                       center_x:
                         type: number
+                        example: 110.0
                       center_y:
                         type: number
+                        example: 110.0
                       diameter:
                         type: number
+                        example: 20.0
+                    required:
+                    - center_x
+                    - center_y
+                    - diameter
+                  description: Optional array of circles to create with the frame
               required:
               - frame
   "/api/v1/frames/{id}":
@@ -172,21 +248,42 @@ paths:
       schema:
         type: integer
     get:
-      summary: Show frame metrics
+      summary: Retrieve frame metrics
       tags:
       - Frames
+      description: Returns detailed metrics about a frame including positions of extreme
+        circles
       responses:
         '200':
-          description: successful
+          description: frame metrics retrieved successfully
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/frame_metrics"
         '404':
           description: frame not found
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/not_found_error"
     delete:
-      summary: Delete frame
+      summary: Delete a frame
       tags:
       - Frames
+      description: Deletes a frame. Cannot delete frames that have circles.
       responses:
         '204':
-          description: frame deleted
+          description: frame deleted successfully
+        '422':
+          description: cannot delete frame with circles
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Cannot delete frame with associated circles
 servers:
 - url: http://localhost:3000
   description: Development server
