@@ -25,23 +25,25 @@ RESTful API for managing frames and circles with geometric validation.
 - Docker 20.10+
 - Docker Compose 2.0+
 
-## Setup
+### Setup
 
-### Clone repository
+#### - Clone repository
+```bash
 git clone git@github.com:YOUR_USERNAME/frames-circles-api.git
 cd frames-circles-api
+```
 
-# Run setup (creates DB, runs migrations, generates Swagger)
-docker-compose run --rm web bin/docker-setup
+#### - Run setup (creates DB, runs migrations, generates Swagger)
+`docker-compose run --rm web bin/docker-setup`
 
-### Start
-docker-compose up  
+#### - Start
+`docker-compose up`  
+
+
 API available at: http://localhost:3000  
 API docs at: http://localhost:3000/api-docs  
-### Run Tests  
-bashdocker-compose run --rm test  
-### API Endpoints
-#### Frames
+## API Endpoints
+### Frames
 POST /api/v1/frames - Create frame (optionally with circles)
 ```bash
 {
@@ -63,7 +65,7 @@ POST /api/v1/frames - Create frame (optionally with circles)
 
 GET /api/v1/frames/:id - Get frame metrics  
 DELETE /api/v1/frames/:id - Delete frame (if no circles)  
-#### Circles
+### Circles
 POST /api/v1/frames/:frame_id/circles - Add circle to frame  
 GET /api/v1/circles?center_x=X&center_y=Y&radius=R&frame_id=ID - Query circles  
 PUT /api/v1/circles/:id - Update circle position  
@@ -71,11 +73,11 @@ DELETE /api/v1/circles/:id - Delete circle
 
 ## Validation Rules
 
-Frames cannot overlap or touch
-Circles must be completely inside their frame
-Circles cannot touch other circles in the same frame
-All dimensions must be positive
-All measurements in centimeters with decimal precision
+Frames cannot overlap or touch  
+Circles must be completely inside their frame  
+Circles cannot touch other circles in the same frame  
+All dimensions must be positive  
+All measurements in centimeters with decimal precision  
 
 ## Development
 ### Run migrations
@@ -119,7 +121,7 @@ xdg-open index.html
 open index.html
 ```
   
-Current Coverage: 95.2%
+Current Coverage: 94.32%
 ## License
 MIT
 
