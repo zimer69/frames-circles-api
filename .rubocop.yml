@@ -14,6 +14,7 @@ AllCops:
     - 'vendor/**/*'
     - 'node_modules/**/*'
     - 'swagger/**/*'
+    - 'spec/integration/**/*'
 
 Metrics/BlockLength:
   Exclude:
