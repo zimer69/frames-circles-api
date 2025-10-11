@@ -9,10 +9,10 @@ class FrameMetricsQuery
     circles = @frame.circles.to_a
 
     {
-      center_x: @frame.center_x,
-      center_y: @frame.center_y,
-      width: @frame.width,
-      height: @frame.height,
+      center_x: @frame.center_x.to_f,
+      center_y: @frame.center_y.to_f,
+      width: @frame.width.to_f,
+      height: @frame.height.to_f,
       total_circles: circles.size,
       highest_circle: find_highest_circle(circles),
       lowest_circle: find_lowest_circle(circles),
@@ -54,6 +54,6 @@ class FrameMetricsQuery
   def circle_position(circle)
     return nil unless circle
 
-    { x: circle.center_x, y: circle.center_y }
+    { x: circle.center_x.to_f, y: circle.center_y.to_f }
   end
 end

@@ -22,7 +22,7 @@ frame1.circles.create!([
                          { center_x: 80, center_y: 120, diameter: 15 }
                        ])
 
-puts { "Created Frame 1 with #{frame1.circles.count} circles" }
+Rails.logger.debug { "Created Frame 1 with #{frame1.circles.count} circles" }
 
 frame2 = Frame.create!(
   center_x: 700,
@@ -41,8 +41,8 @@ frame2 = Frame.create!(
   )
 end
 
-puts { "Created Frame 2 with #{frame2.circles.count} circles" }
+Rails.logger.debug { "Created Frame 2 with #{frame2.circles.count} circles" }
 
 Rails.logger.debug "\n✅ Seed data created successfully!"
-puts { "Total Frames: #{Frame.count}" }
-puts { "Total Circles: #{Circle.count}" }
+Rails.logger.debug { "Total Frames: #{Frame.count}" }
+Rails.logger.debug { "Total Circles: #{Circle.count}" }
