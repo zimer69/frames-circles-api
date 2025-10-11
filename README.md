@@ -31,8 +31,10 @@ RESTful API for managing frames and circles with geometric validation.
 git clone git@github.com:YOUR_USERNAME/frames-circles-api.git
 cd frames-circles-api
 
-### Build and start
-docker-compose build  
+# Run setup (creates DB, runs migrations, generates Swagger)
+docker-compose run --rm web bin/docker-setup
+
+### Start
 docker-compose up  
 API available at: http://localhost:3000  
 API docs at: http://localhost:3000/api-docs  
