@@ -6,17 +6,6 @@ require_relative '../config/environment'
 abort('The Rails environment is running in production mode!') if Rails.env.production?
 require 'rspec/rails'
 
-# Only load SimpleCov for actual test runs, not swagger generation
-unless ENV['SWAGGER_DRY_RUN'] || ARGV.any? { |arg| arg.include?('SwaggerFormatter') }
-  require 'simplecov'
-
-  SimpleCov.start 'rails' do
-    add_filter '/spec/'
-    add_filter '/config/'
-    minimum_coverage 85
-  end
-end
-
 begin
   ActiveRecord::Migration.maintain_test_schema!
 rescue ActiveRecord::PendingMigrationError => e

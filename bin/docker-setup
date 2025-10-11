@@ -1,0 +1,27 @@
+#!/usr/bin/env ruby
+require "fileutils"
+
+APP_ROOT = File.expand_path("..", __dir__)
+
+def system!(*args)
+  system(*args, exception: true)
+end
+
+FileUtils.chdir APP_ROOT do
+  puts "== Installing dependencies =="
+  system("bundle check") || system!("bundle install")
+
+  puts "\n== Preparing database =="
+  system! "bundle exec rails db:create"
+  system! "bundle exec rails db:migrate"
+
+  puts "\n== Generating Swagger documentation =="
+  system! "bundle exec rails rswag:specs:swaggerize"
+
+  puts "\n== Removing old logs and tempfiles =="
+  system! "bundle exec rails log:clear tmp:clear"
+
+  puts "\n✅ Docker setup complete!"
+  puts "\nTo start the server, run:"
+  puts "  docker-compose up"
+end
