@@ -121,7 +121,7 @@ xdg-open index.html
 open index.html
 ```
   
-Current Coverage: 95.22%
+Current Coverage: 96.52%
 ## License
 MIT
 
