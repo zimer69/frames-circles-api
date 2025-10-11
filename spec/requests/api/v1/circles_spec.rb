@@ -22,6 +22,9 @@ RSpec.describe 'Api::V1::Circles', type: :request do
       end.to change(Circle, :count).by(1)
 
       expect(response).to have_http_status(:created)
+      json = response.parsed_body
+      expect(json['center_x']).to eq(100)
+      expect(json['diameter']).to eq(20)
     end
   end
 
@@ -36,18 +39,36 @@ RSpec.describe 'Api::V1::Circles', type: :request do
       }
 
       expect(response).to have_http_status(:ok)
+      json = response.parsed_body
+      expect(json).to be_an(Array)
+      expect(json.first['id']).to eq(circle1.id)
     end
   end
 
   describe 'PUT /api/v1/circles/:id' do
     let!(:circle) { create(:circle, frame: frame, center_x: 80, center_y: 80, diameter: 20) }
 
-    it 'updates the circle' do
+    it 'updates the circle position' do
       put "/api/v1/circles/#{circle.id}", params: {
         circle: { center_x: 120, center_y: 120 }
       }
 
       expect(response).to have_http_status(:ok)
+      json = response.parsed_body
+      expect(json['center_x']).to eq(120)
+      expect(json['center_y']).to eq(120)
+      expect(json['diameter']).to eq(20) # unchanged
+    end
+
+    it 'returns a warning if diameter is attempted to be updated' do
+      put "/api/v1/circles/#{circle.id}", params: {
+        circle: { center_x: 120, center_y: 120, diameter: 100 }
+      }
+
+      expect(response).to have_http_status(:ok)
+      json = response.parsed_body
+      expect(json['diameter']).to eq(20) # unchanged
+      expect(json['warning']).to eq('⚠️ Diameter cannot be updated and will be ignored.')
     end
   end
 

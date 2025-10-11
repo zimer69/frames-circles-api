@@ -3,7 +3,7 @@
 class Frame < ApplicationRecord
   has_many :circles, dependent: :restrict_with_error
 
-  validates :center_x, :center_y, :width, :height, presence: true
+  validates :center_x, :center_y, :width, :height, presence: true, numericality: true
   validates :width, :height, numericality: { greater_than: 0 }
   validate :cannot_overlap_with_existing_frames, on: :create
 
@@ -51,6 +51,8 @@ class Frame < ApplicationRecord
   private
 
   def cannot_overlap_with_existing_frames
+    return if [center_x, center_y, width, height].any?(&:nil?)
+
     Frame.where.not(id: id).find_each do |other_frame|
       if overlaps_with?(other_frame)
         errors.add(:base, 'Frame overlaps or touches existing frame')
